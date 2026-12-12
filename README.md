@@ -90,3 +90,7 @@ ddev drush recipe ../recipes/webapi_starter
 Swagger UI is at `/admin/config/services/openapi/swagger/jsonapi` and needs
 the "access openapi api docs" permission. The OpenAPI document itself is at
 `/openapi/jsonapi`.
+
+## Sponsor
+
+This project is free and open source. If it helps your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps the Webship projects working with every new Drupal release.
