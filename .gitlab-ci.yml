@@ -7,13 +7,15 @@ include:
       - "/includes/include.drupalci.workflows.yml"
 
 variables:
+  # Build and test with Drupal 12 (set in the composer job below) and PHP 8.6.
+  _TARGET_PHP: "8.6"
+  # Drupal 11.5 too, on every pipeline, as a job that must pass.
+  OPT_IN_TEST_PREVIOUS_MINOR: 1
+  _AUTORUN_PREVIOUS_MINOR: "all"
+  CORE_PREVIOUS_MINOR: "~11.5.0"
   # No yarn.lock is committed; Yarn 4 defaults to immutable installs and would
   # refuse to create one. Allow lockfile creation in CI for every job.
   YARN_ENABLE_IMMUTABLE_INSTALLS: "false"
-  # Build and test with Drupal 11.4 and PHP 8.5: Display Builder, which
-  # Webpage and Web Dashboard use, supports Drupal 11.4.
-  DRUPAL_CORE: "11.4.x-dev"
-  _TARGET_PHP: "8.5"
   COMPOSER_NO_INTERACTION: "1"
   COMPOSER_MEMORY_LIMIT: "-1"
 
@@ -24,11 +26,13 @@ composer validate:
     # The Webship packages use exact x-dev versions on purpose, so no --strict.
     - composer validate
 
-# Drupal 11.4.8 carries the fix for the Twig 3.30 escape TypeError
-# (https://www.drupal.org/i/3625969), which 11.4.6 does not.
 composer:
   variables:
-    DRUPAL_CORE: "11.4.x-dev"
+    # The CI templates give the composer job their stable core (11.5): build Drupal 12.
+    DRUPAL_CORE: "^12"
+    # Modules without a Drupal 12 release yet: the Drupal Lenient Composer plugin lets them in;
+    # webship/patches (require-dev) patches them, as on Webship sites.
+    _LENIENT_ALLOW_LIST: "consumers,field_group,openapi,openapi_jsonapi,openapi_rest,openapi_ui,openapi_ui_swagger,restui,schemata,schemata_json_schema,simple_oauth,smart_trim,webform"
 
 # The recipe must declare a name, a description and a type.
 recipe:
@@ -163,8 +167,8 @@ stylelint:
     - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT cache:rebuild
     # The UIkit themes: UI Suite UIkit for the site, UIkit Admin for the back
     # office.
-    - test "$($CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT config:get system.theme default --format=string)" = "ui_suite_uikit"
-    - test "$($CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT config:get system.theme admin --format=string)" = "uikit_admin"
+    - test "$($CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT php:eval 'print \Drupal::config("system.theme")->get("default");')" = "ui_suite_uikit"
+    - test "$($CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT php:eval 'print \Drupal::config("system.theme")->get("admin");')" = "uikit_admin"
     # Test accounts (cucumber.js worldParameters.users): a content editor of
     # the recipe and a user without a role. The suite never creates or deletes
     # an account: the site build does.
