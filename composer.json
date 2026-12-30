@@ -1,59 +1,59 @@
 {
-    "name": "drupal/webapi_starter",
-    "description": "The basic Drupal API site template: JSON:API served from /api with OAuth 2.0 and Swagger UI documentation, on the standard Drupal content model.",
-    "type": "drupal-recipe",
-    "homepage": "https://www.drupal.org/project/webapi_starter",
-    "license": "GPL-2.0-or-later",
-    "authors": [
-        {
-            "name": "Webship",
-            "homepage": "https://webship.co",
-            "role": "Maintainer"
-        }
-    ],
-    "support": {
-        "issues": "https://www.drupal.org/project/issues/webapi_starter",
-        "source": "http://cgit.drupalcode.org/webapi_starter"
-    },
-    "repositories": {
-        "drupal": {
-            "type": "composer",
-            "url": "https://packages.drupal.org/8"
-        }
-    },
-    "funding": [
-        {
-            "type": "other",
-            "url": "https://webship.co/sponsor"
-        }
-    ],
-    "require": {
-        "drupal/core": "^11.4 || ^12",
-        "drupal/ui_suite_uikit": "^1.0",
-        "drupal/uikit_admin": "~4.0",
-        "drupal/webapi": "~1.0",
-        "drupal/webdash": "~1.0",
-        "drupal/webpage": "~12.0.4"
-    },
-    "require-dev": {
-        "cweagans/composer-patches": "^2",
-        "drush/drush": "^13.7 || ^14",
-        "vardot/swagger-ui": "^5.32",
-        "webship/patches": "~12.0"
-    },
-    "config": {
-        "allow-plugins": {
-            "cweagans/composer-patches": true,
-            "oomphinc/composer-installers-extender": false,
-            "webship/patches": true
-        }
-    },
-    "extra": {
-        "composer-patches": {
-            "allowed-dependency-patches": [
-                "webship/patches",
-                "webship/drupal-patches"
-            ]
-        }
+  "name": "drupal/webapi_starter",
+  "description": "The basic Drupal API site template: JSON:API served from /api with OAuth 2.0 and Swagger UI documentation, on the standard Drupal content model.",
+  "type": "drupal-recipe",
+  "homepage": "https://www.drupal.org/project/webapi_starter",
+  "license": "GPL-2.0-or-later",
+  "authors": [
+    {
+      "name": "Webship",
+      "homepage": "https://webship.co",
+      "role": "Maintainer"
     }
+  ],
+  "support": {
+    "issues": "https://www.drupal.org/project/issues/webapi_starter",
+    "source": "http://cgit.drupalcode.org/webapi_starter"
+  },
+  "repositories": {
+    "drupal": {
+      "type": "composer",
+      "url": "https://packages.drupal.org/8"
+    }
+  },
+  "funding": [
+    {
+      "type": "other",
+      "url": "https://webship.co/sponsor"
+    }
+  ],
+  "require": {
+    "drupal/core": "^11.4 || ^12",
+    "drupal/ui_suite_uikit": "^1.0",
+    "drupal/uikit_admin": "~4.0",
+    "drupal/webapi": "~1.0",
+    "drupal/webdash": "~1.0",
+    "drupal/webpage": "~12.0.4"
+  },
+  "require-dev": {
+    "cweagans/composer-patches": "^2",
+    "drush/drush": "^13.7 || ^14",
+    "vardot/swagger-ui": "^5.32",
+    "webship/patches": "~12.0"
+  },
+  "config": {
+    "allow-plugins": {
+      "cweagans/composer-patches": true,
+      "oomphinc/composer-installers-extender": false,
+      "webship/patches": true
+    }
+  },
+  "extra": {
+    "composer-patches": {
+      "allowed-dependency-patches": [
+        "webship/patches",
+        "webship/drupal-patches"
+      ]
+    }
+  }
 }
